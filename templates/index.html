@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotería Dinámica</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 40px;
+        }
+        h1 {
+            font-weight: bold;
+            font-size: 2.5em;
+        }
+        .tabla-loteria {
+            border-collapse: collapse;
+            background-color: white;
+        }
+        .tabla-loteria td {
+            width: 100px;
+            height: 150px;
+            border: 2px solid white;
+        }
+        /* Clases de color */
+        .rosa { background-color: #dda8c4; }
+        .azul { background-color: #287fe4; }
+        .amarillo { background-color: #eadb00; }
+        .contenido_tabla{
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lotería Mexicana</h1>
+    <table class="tabla-loteria">
+        {% for fila in tablero %}
+            <tr>
+                {% for celda in fila %}
+                    
+                    <td class=" {{ celda.color }} ">
+                        <p class="contenido_tabla">
+                            {{ celda.carta }}
+                        </p>
+                    </td>
+                {% endfor %}
+            </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
